@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import Header from '#lib/Header.svelte';
 </script>
 
@@ -7,5 +8,5 @@
 <Header />
 <main class="wrap missing" id="content">
   <h1>Page not <em>found</em>.</h1>
-  <p><a href="/">Go home</a> or <a href="/docs/">read the docs</a>.</p>
+  <p><a href={resolve('/')}>Go home</a> or <a href={resolve('docs/')}>read the docs</a>.</p>
 </main>

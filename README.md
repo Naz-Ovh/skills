@@ -21,7 +21,21 @@ Clone with `git clone --recurse-submodules`. Skills from ForgeDoc come from the 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` in the frontmatter. `name` must match the folder.
 2. Create `docs/skills/<name>.md` with `title`, `summary` and `order` in the frontmatter. This is the page people read.
 3. Run `npm install` and `npm run build` to check it. A skill without a page fails the build.
-4. Push, then publish a GitHub release to deploy.
+4. Push your changes, then follow the release steps below.
+
+## Release
+
+With GitHub Pages set to **GitHub Actions**, push a version tag from the commit
+you want to publish:
+
+```sh
+git tag -a v0.1.0-beta -m "v0.1.0-beta"
+git push origin v0.1.0-beta
+```
+
+The workflow builds the site, publishes a GitHub release with generated notes,
+and deploys to Pages. Tags with a prerelease suffix such as `-beta` are marked
+as prereleases.
 
 ## Website
 
@@ -34,7 +48,7 @@ git submodule update --init --remote tools/forgedoc
 npm run build
 ```
 
-Commit the new `tools/forgedoc` revision, then publish a release.
+Commit the new `tools/forgedoc` revision, then push a new version tag to release it.
 
 ## License
 

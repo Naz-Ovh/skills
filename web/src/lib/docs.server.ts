@@ -1,6 +1,8 @@
 import { Marked } from 'marked';
 import { parse } from 'yaml';
 
+const base = process.env.PAGES_BASE_PATH || '';
+
 const sources = import.meta.glob<string>('../../../docs/**/*.md', {
   query: '?raw',
   import: 'default',
@@ -29,6 +31,11 @@ function render(markdown: string) {
   const toc: { id: string; label: string }[] = [];
   const used = new Map<string, number>();
   const marked = new Marked({
+    walkTokens(token) {
+      if (token.type === 'link' && token.href.startsWith('/docs/')) {
+        token.href = base + token.href;
+      }
+    },
     renderer: {
       heading({ tokens, depth, text }) {
         const base = slugify(text);
@@ -64,7 +71,7 @@ function load([path, raw]: [string, string]): Page {
   const skill = file.match(/^skills\/(.+)\.md$/)?.[1];
   return {
     slug,
-    href: slug ? `/docs/${slug}/` : '/docs/',
+    href: `${base}/docs/${slug ? `${slug}/` : ''}`,
     title,
     summary,
     order,

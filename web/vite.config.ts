@@ -13,7 +13,11 @@ export default defineConfig({
       },
       adapter: adapter({ pages: '../dist', assets: '../dist' }),
       // 404.html is served at any depth, so asset URLs must be absolute.
-      paths: { origin: 'https://skills.naz.ovh', relative: false }
+      paths: {
+        base: (process.env.PAGES_BASE_PATH || '') as '' | `/${string}`,
+        origin: process.env.PAGES_ORIGIN || 'https://skills.naz.ovh',
+        relative: false
+      }
     })
   ]
 });

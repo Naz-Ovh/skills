@@ -1,6 +1,10 @@
 name: Release
 
 on:
+  push:
+    tags:
+      - 'v[0-9]*'
+      - '[0-9]*'
   release:
     types: [published]
   workflow_dispatch:
@@ -14,7 +18,11 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -22,15 +30,50 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - uses: actions/configure-pages@v5
+        id: pages
       - run: npm ci
       - run: npm run build
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
           include-hidden-files: true # unwanted dotfiles are listed in scripts/build.ts
 
-  deploy:
+  publish-release:
+    if: github.event_name == 'push'
     needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          release_flags=()
+          if [[ "${TAG%%+*}" == *-* ]]; then
+            release_flags+=(--prerelease)
+          fi
+
+          if draft=$(gh release view "$TAG" --json isDraft --jq '.isDraft'); then
+            if [[ "$draft" == true ]]; then
+              gh release edit "$TAG" --draft=false "${release_flags[@]}"
+            fi
+          else
+            gh release create "$TAG" --verify-tag --generate-notes "${release_flags[@]}"
+          fi
+
+  deploy:
+    # A release created with GITHUB_TOKEN does not trigger another workflow run.
+    needs: [build, publish-release]
+    if: >-
+      ${{ !cancelled() && needs.build.result == 'success' &&
+          (needs.publish-release.result == 'success' || needs.publish-release.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

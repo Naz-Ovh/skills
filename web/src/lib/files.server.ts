@@ -26,6 +26,7 @@ export interface SkillFiles {
 
 // npm runs the dev and build scripts from web/.
 const root = resolve('..');
+const base = process.env.PAGES_BASE_PATH || '';
 const MAX_PREVIEW_BYTES = 256 * 1024;
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
@@ -52,7 +53,7 @@ async function readPreview(dir: string, name: string, path: string) {
   const file: PreviewFile = {
     path,
     id: `file-${path.replace(/[^A-Za-z0-9]+/g, '-')}`,
-    raw: `/.well-known/agent-skills/${name}/${path}`,
+    raw: `${base}/.well-known/agent-skills/${name}/${path}`,
     size: bytes.length < 1024 ? `${bytes.length} B` : `${(bytes.length / 1024).toFixed(1)} KB`
   };
   if (bytes.length > MAX_PREVIEW_BYTES || bytes.includes(0)) return file;
