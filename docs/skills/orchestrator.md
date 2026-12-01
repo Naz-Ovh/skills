@@ -1,0 +1,73 @@
+---
+title: orchestrator
+summary: Makes your agent the boss that runs, tracks and reviews cheaper coding agents.
+order: 5
+---
+
+## What it does
+
+Your strong model becomes the boss. It plans the work, starts cheaper workers, keeps track of all of them, reviews their code and sends fixes back.
+
+You don't copy or paste anything. To carry the prompts yourself, use [orchestrator-with-handover](/docs/skills/orchestrator-with-handover/).
+
+## Install
+
+```sh
+npx skills add https://skills.naz.ovh --skill orchestrator
+```
+
+## When to use it
+
+- The work has many steps
+- You want a cheap model to code and a strong one to review
+- You want several agents working at the same time
+
+## Example
+
+| Say | You get |
+| --- | --- |
+| `/orchestrator add passkey login` | The boss picks workers and runs them |
+| `/orchestrator Sonnet 5.5 is the worker, small tweaks are fine` | Sonnet codes, and the boss may make small corrections |
+| `/orchestrator use codex and opencode` | The boss runs only those two |
+| `/orchestrator and show me a live UI` | The same, with a board you can watch |
+
+## What your agent needs
+
+Not every coding agent can choose a model for its subagents. The boss checks what yours can do and uses the first that works:
+
+1. The workers you named
+2. Subagents with a model choice
+3. Coding agents installed on your machine, such as Codex, opencode or Command Code
+4. Subagents on the same model, only after asking you, because they save nothing
+
+If none works, it tells you and offers prompts you can paste.
+
+## Live board
+
+Ask for a UI and the boss opens a small page that shows every worker, what it is doing and for how long. It updates by itself, with no server and nothing to install.
+
+## Where its files go
+
+Your project gets only the code changes. The status, prompts, logs, board and any worktrees go in an `orchestrator` folder in your app data:
+
+| System | Folder |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\orchestrator` |
+| macOS | `~/Library/Application Support/orchestrator` |
+| Linux | `~/.local/state/orchestrator`, or under `$XDG_STATE_HOME` if you set it |
+
+If it cannot write there, it uses your system's temp folder. The next run in the same project removes finished runs, unless one still holds a worktree.
+
+## When a review fails
+
+1. The same worker gets up to two rounds of exact fixes.
+2. A stronger model tries once.
+3. The boss stops that task and asks you.
+
+## Good to know
+
+- The boss does not write code unless you allow small tweaks.
+- Workers share your folder when their files do not overlap. They get separate git worktrees when they must run together on the same files.
+- Workers get the least access that finishes the task. The boss does not turn off a sandbox unless you say so.
+- Agent CLIs use your own accounts and quota, and send code to their providers.
+- Nothing is committed unless you ask.

@@ -48,4 +48,4 @@ Then choose the format:
 
 Return only the command in a `bash` code block. By default it is `git commit` with no `git add`, and you do not run it; only `SUBMODULES.md` and `REQUESTS.md` change that. If you run it, use the reply in `REQUESTS.md` instead of a code block. Never use `"`, `` ` ``, `$`, `\`, or `!` inside a message. Use imperative mood, with no final period in subjects and list items. No AI co-author lines.
 
-!important: even thouh skill define what to do, but you should listen to user carefully what does it say, if anything wrong could happens then ask them.
+!important: even though skill define what to do, but you should listen to user carefully what does it say, if anything wrong could happens then ask them.
