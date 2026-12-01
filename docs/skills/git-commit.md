@@ -83,7 +83,11 @@ Add what you want after the command:
 | `/git-commit do it` | It commits for you and does not push |
 | `/git-commit only authentication and push` | It commits that feature and pushes |
 
-When it does the work, it shows you the command it ran.
+When it does the work, it replies with a short result instead of a command to copy:
+
+✅ **Committed** · `a1b2c3d` on `main` · not pushed
+
+- fix(web): reject expired sessions
 
 ## Good to know
 

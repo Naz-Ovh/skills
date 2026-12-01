@@ -18,7 +18,7 @@ git add <files> && git commit -m "message" -- <files>
 - Paths are relative to the repo being committed. Quote paths that contain spaces.
 - For a rename, list both the old and the new path.
 - A deleted or renamed-away path that is already staged goes only after `--`, not in `git add`. If nothing is left to add, drop `git add`.
-- If a file mixes the request with other changes, include the whole file and name it in one line after the command.
+- If a file mixes the request with other changes, include the whole file and name it in one line after the command or in the reply.
 
 ## Whether to run it
 
@@ -29,14 +29,35 @@ git add <files> && git commit -m "message" -- <files>
 When you run it:
 
 1. If the command has no `git add` and nothing is staged, stage the covered files first.
-2. If a command fails, stop and report the error. Never skip hooks, amend, or force push.
+2. If a command fails, stop and report it in the reply. Never skip hooks, amend, or force push.
 3. Push only after every commit succeeds. Push submodules first, deepest first, then root with `git push --recurse-submodules=check`. If a branch has no upstream, use `git push -u origin <branch>`.
 4. Never push a detached HEAD, unless the user names the branch to push to. Do not push its parent repos either.
 
-Then reply with only one line and the command you ran:
+## Reply after running
 
-Committed with this command: (or: Committed and pushed with this command:)
+Reply with only the result, in plain markdown. **Never use a code block, a heading, or a quote here**, and do not print the command: a `bash` block means the user still has to run it.
 
-```bash
-git add <files> && git commit -m "message" -- <files>
-```
+Start with the one line that matches the result:
+
+- Committed: ✅ **Committed** · `<hash>` on `<branch>` · not pushed
+- Pushed: 🚀 **Committed and pushed** · `<hash>` to `<remote>/<branch>`
+- Push failed: ⚠️ **Committed, push failed** · `<hash>` on `<branch>`
+- Some commits failed: ⚠️ **Partly committed** · `<done>` of `<total>` repos
+- Nothing committed: ❌ **Not committed**
+
+Then a blank line and the message:
+
+- **Small commit:** one list item, such as `- fix(web): reject expired sessions`.
+- **Big commit:** the subject in bold, a blank line, then its typed list. Leave out the paragraph.
+- **Submodules:** replace the hash and branch in the first line with the repo count, such as ✅ **Committed** · 2 repos · not pushed. Then one list item per repo in commit order, with the repo path, hash, and subject.
+- **Failure:** end with a list item `- Reason: <short reason>`. With nothing committed, list only the reason.
+- **Mixed file:** end with a list item `- Mixed file: <path>`.
+
+Example of a big commit:
+
+✅ **Committed** · `a1b2c3d` on `main` · not pushed
+
+**Add passkey sign-in**
+
+- feat(server): add passkey registration and login endpoints
+- feat(web): add a passkey button to the sign-in page

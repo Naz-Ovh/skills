@@ -14,7 +14,7 @@ Find the changes your own way, with read-only tools, in **one call** if you can.
 - Look further only if output is cut or a change is unclear.
 - If the repo has submodules, read `SUBMODULES.md`, unless the user said no submodules.
 - If the user named what to commit, or said no submodules, do it, or push, read `REQUESTS.md`.
-- **Detached HEAD** in a repo you would commit to: refuse, name the repo, and stop. Give no command. Continue only if the user explicitly says to commit the detached HEAD.
+- **Detached HEAD** in a repo you would commit to: reply only with ❌ **Not committed** and a list item `- Reason: <repo> is on a detached HEAD`, then stop. Give no command. Continue only if the user explicitly says to commit the detached HEAD.
 - If nothing changed, say so and stop.
 
 # Choose Commit Format
@@ -46,6 +46,6 @@ Then choose the format:
 - **Big change:** 2+ entries, a breaking change, a data migration, or over 300 changed lines (skip tests, lockfiles, generated files, renames, and one edit repeated). Read `BIG.md` and follow it.
 - **Small change:** anything else. Read `SMALL.md` and follow it.
 
-Return only the command in a `bash` code block. By default it is `git commit` with no `git add`, and you do not run it; only `SUBMODULES.md` and `REQUESTS.md` change that. Never use `"`, `` ` ``, `$`, `\`, or `!` inside a message. Use imperative mood, with no final period in subjects and list items. No AI co-author lines.
+Return only the command in a `bash` code block. By default it is `git commit` with no `git add`, and you do not run it; only `SUBMODULES.md` and `REQUESTS.md` change that. If you run it, use the reply in `REQUESTS.md` instead of a code block. Never use `"`, `` ` ``, `$`, `\`, or `!` inside a message. Use imperative mood, with no final period in subjects and list items. No AI co-author lines.
 
 !important: even thouh skill define what to do, but you should listen to user carefully what does it say, if anything wrong could happens then ask them.
