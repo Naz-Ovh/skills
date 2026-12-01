@@ -1,0 +1,20 @@
+{
+  "name": "@nhrs/skills",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run check -w web && npm run build -w web && node scripts/build.ts",
+    "preview": "python3 -m http.server 8000 -d dist"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  },
+  "workspaces": [
+    "web"
+  ]
+}

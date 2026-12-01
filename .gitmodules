@@ -1,0 +1,4 @@
+[submodule "tools/forgedoc"]
+	path = tools/forgedoc
+	url = https://github.com/naz-ovh/forgedoc.git
+	branch = main
