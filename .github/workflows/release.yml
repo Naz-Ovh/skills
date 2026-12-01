@@ -84,10 +84,36 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
-      - name: Check that the skills index is live
+      - name: Check the live stylesheet and skills index
         run: |
-          curl --fail --silent --show-error --location \
-            --retry 10 --retry-delay 6 --retry-all-errors \
-            "${BASE_URL%/}/.well-known/agent-skills/index.json" | jq -e '.skills | length > 0'
+          node --input-type=module <<'JS'
+          import { setTimeout } from 'node:timers/promises';
+
+          const base = new URL(process.env.BASE_URL.replace(/\/?$/, '/'));
+          async function fetchFile(path, contentType) {
+            const url = new URL(path, base);
+            const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+            if (!response.ok || !response.headers.get('content-type')?.includes(contentType)) {
+              throw new Error(`${url} returned ${response.status} (${response.headers.get('content-type')})`);
+            }
+            return response;
+          }
+
+          for (let attempt = 1; ; attempt++) {
+            try {
+              const html = await (await fetchFile('', 'text/html')).text();
+              const css = html.match(/href="([^"]+\.css)"/)?.[1];
+              if (!css) throw new Error('The homepage has no stylesheet URL');
+              await fetchFile(css, 'text/css');
+              const { skills } = await (await fetchFile('.well-known/agent-skills/index.json', 'application/json')).json();
+              if (!skills?.length) throw new Error('The skills index is empty');
+              break;
+            } catch (error) {
+              if (attempt === 12) throw error;
+              console.log(`Attempt ${attempt}: ${error.message}`);
+              await setTimeout(6000);
+            }
+          }
+          JS
         env:
           BASE_URL: ${{ steps.deployment.outputs.page_url }}
