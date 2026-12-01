@@ -13,6 +13,8 @@ Include `https://`: the CLI treats a bare domain as a git repository.
 - [better-docs](https://github.com/naz-ovh/forgedoc/blob/main/skills/better-docs/SKILL.md): writes clear, reader-facing documentation with [ForgeDoc](https://github.com/naz-ovh/forgedoc).
 - [better-plan](https://github.com/naz-ovh/forgedoc/blob/main/skills/better-plan/SKILL.md): writes a plan as a readable HTML page with [ForgeDoc](https://github.com/naz-ovh/forgedoc), where the reader can comment and answer.
 - [git-commit](skills/git-commit/SKILL.md): writes a commit message and a ready-to-run `git commit` command from your diff.
+- [orchestrator-with-handover](skills/orchestrator-with-handover/SKILL.md): makes your agent the boss of other coding agents, with handover prompts you copy and paste both ways.
+- [orchestrator](skills/orchestrator/SKILL.md): makes your agent the boss that runs, tracks and reviews other coding agents.
 
 ## Add a skill
 

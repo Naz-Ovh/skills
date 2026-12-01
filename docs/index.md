@@ -23,6 +23,8 @@ npx skills add https://skills.naz.ovh
 | [better-docs](/docs/skills/better-docs/) | Write or revise documentation |
 | [better-plan](/docs/skills/better-plan/) | Plan work and collect decisions |
 | [git-commit](/docs/skills/git-commit/) | Write a commit message from your changes |
+| [orchestrator-with-handover](/docs/skills/orchestrator-with-handover/) | Plan and review work that you hand over to another agent by copy and paste |
+| [orchestrator](/docs/skills/orchestrator/) | Let your agent run, track and review other coding agents |
 
 ## Using a skill
 
