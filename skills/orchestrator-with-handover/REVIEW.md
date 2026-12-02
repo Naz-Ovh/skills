@@ -24,7 +24,7 @@ A fix prompt is short, because the worker still has the context. Use one code bl
 
 Fix only these. Keep everything else as it is.
 
-1. `<path>`, <function>: <what is wrong>. Expected: <exact behavior>. Do: <exact change>.
+1. `<path>`, <function>: <what is wrong>. Expected: <exact behavior>. Do: <the change, in words>.
 
 Check: run `<exact command>` and expect <result>.
 Report with the same block as before, as `=== WORKER REPORT T1 R2 ===`.

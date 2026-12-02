@@ -6,7 +6,7 @@ order: 4
 
 ## What it does
 
-Your strong model becomes the boss. It reads your code, makes the decisions, and writes one prompt with everything a worker needs. You paste that prompt into any other coding agent, where a flash model on medium effort can follow it.
+Your strong model becomes the boss. It reads your code, makes the decisions, and writes one prompt with everything a worker needs. You paste that prompt into any other coding agent, where a cheaper model such as Sonnet or DeepSeek builds from it.
 
 The worker ends with a report in a copy-ready block. Paste it back, and the boss reviews the real code and gives you the next prompt.
 
@@ -48,7 +48,7 @@ A worker gets two rounds of fixes before the boss asks for a stronger model.
 
 ## Good to know
 
-- The boss does not edit code. Say "you can do small tweaks" to allow small corrections.
+- Code changes go through the worker. Say "you can do small tweaks" to let the boss make small corrections.
 - It does not trust the report. It reads the diff and runs the checks itself.
 - If it cannot see the worker's files, it marks the review as unverified.
 - The prompt is written to leave out secrets, but read it before pasting it into another provider.

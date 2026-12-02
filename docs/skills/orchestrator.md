@@ -44,11 +44,11 @@ If none works, it tells you and offers prompts you can paste.
 
 ## Live board
 
-Ask for a UI and the boss opens a small page that shows every worker, what it is doing and for how long. It updates by itself, with no server and nothing to install.
+Ask for a UI, at the start or in the middle of a run, and the boss opens a small page that shows every worker, what it is doing and for how long. It updates by itself, with no server and nothing to install. Without that request, it tracks the run in its own task list and writes no status file.
 
 ## Where its files go
 
-Your project gets only the code changes. The status, prompts, logs, board and any worktrees go in an `orchestrator` folder in your app data:
+Your project gets only the code changes. When a run needs files, such as worker prompts and logs, worktrees, or the board, they go in an `orchestrator` folder in your app data:
 
 | System | Folder |
 | --- | --- |
@@ -66,7 +66,7 @@ If it cannot write there, it uses your system's temp folder. The next run in the
 
 ## Good to know
 
-- The boss does not write code unless you allow small tweaks.
+- Code changes go through workers. Say "you can do small tweaks" to let the boss make small corrections.
 - Workers share your folder when their files do not overlap. They get separate git worktrees when they must run together on the same files.
 - Workers get the least access that finishes the task. The boss does not turn off a sandbox unless you say so.
 - Agent CLIs use your own accounts and quota, and send code to their providers.
