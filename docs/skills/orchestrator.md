@@ -29,6 +29,8 @@ npx skills add https://skills.naz.ovh --skill orchestrator
 - You want a cheap model to code and a strong one to review
 - You want several agents working at the same time
 
+Give it a quick fix, a comment or a small tweak, and the boss simply does it itself, since briefing a worker would cost more.
+
 ## Example
 
 | Say | You get |

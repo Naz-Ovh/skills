@@ -17,7 +17,8 @@ You carry the messages. To let the agent run the workers for you, use [orchestra
 - **Scout with evidence.** When the boss cannot name the files, it sends its own cheapest subagent to find them, so you carry nothing. Answers come with `path:line` quotes, and the boss spot-checks the ones it relies on.
 - **Lean briefs.** Each prompt holds the goal and the contracts that other code depends on. The worker designs the inside and writes the code.
 - **Plan first for risky tasks.** For architecture, data, auth or shared interfaces, the worker sends a short plan first. This costs one extra paste, so it is used only when the risk is worth it.
-- **Few trips.** Each prompt is a big chunk, often the whole job, so it fits in about 5 to 10 pastes, fixes included.
+- **Few trips.** Small phases travel together in one prompt, and only a phase of more than about 30 minutes of agent coding gets its own trip, so a whole job fits in about 5 to 10 pastes, fixes included.
+- **Quick work done on the spot.** A one-line fix, a comment or a small tweak is simply done by the boss, with no handover at all.
 - **Selective review.** The boss runs the checks, reads the diffstat, and reads closely only contracts, risky areas and files outside the task.
 
 ## Install

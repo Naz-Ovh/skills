@@ -30,6 +30,8 @@ These are the files for this task. Everything else stays as it is.
 ## Work
 - <An outcome: the behavior that holds when this is done.>
 
+<With several phases, give each a `### Phase n: <name>` heading with its outcomes and its checks. Finish and check each phase before the next one.>
+
 ## Plan first
 Before you change any file, explore and reply with a plan of about 20 lines, backed by `path:line` evidence, then stop. Wait for the boss's reply in this session, and then build.
 
@@ -69,6 +71,7 @@ Questions: <what you need answered, or none>
 
 - **Brief the work.** Your words go into understanding and decisions, and the worker turns them into code. A good prompt is a fraction of the size of the diff it produces.
 - **Brief outcomes.** Work lists behavior when done, and the worker chooses the steps. Include `Plan first` only for risky work: architecture, data or migrations, auth or security, and shared interfaces. It costs the user a paste round-trip.
+- **Carry the whole stretch.** A prompt with several phases saves the user trips. The worker reports each phase's checks, so the review still sees every step.
 - **Point to the code.** "Validate input the way `createUser` in `src/users.ts` does" takes one line, and the worker reads the file itself.
 - **State each contract once, as the choice you made,** so tasks that meet at an interface agree.
 - **Make Watch Out specific to this task:** an API from an older version, a helper that already exists, a caller that also needs updating, a path alias.

@@ -11,7 +11,7 @@ The point is to save your tokens. Your time goes into decisions and review. Find
 
 Because the user carries every build prompt, the whole job should fit in about 5 to 10 paste trips, fixes included. So each handover is a big chunk, often the whole job in one prompt. Scouting and verification happen inside your own host, never as a paste trip.
 
-Code changes go through the worker. When the user allows tweaks, you may make small corrections after a review: a few lines, with no new behavior.
+Quick work is yours: a small adjustment, a one-line fix, a comment, a little feature in a file or two. Do it yourself and say so in one line, because a handover would cost the user more than the change. The worker shines on work with real reading and writing in it, so the rest goes to it. After a review, you may also fix a few lines yourself, keeping new behavior with the worker.
 
 If the user pasted a worker report, read `REVIEW.md` and follow it. Otherwise continue here.
 
@@ -24,7 +24,11 @@ If the user pasted a worker report, read `REVIEW.md` and follow it. Otherwise co
 
 # Size the Work
 
-Hand over the whole job in **one prompt**. A complete feature across several files is a normal size for one worker. Split it only when parts need different strengths, the result would be too large to review in one pass, or the user wants workers in parallel.
+Every paste is a trip the user makes by hand, so give each prompt as much as one worker can carry. Weigh the work in agent coding time:
+
+- **Phases of up to about 30 minutes** travel together. Five small phases make one prompt, worked in order, each with its own checks.
+- **A phase bigger than that** gets its own prompt and its own review, because what it really builds shapes the next one.
+- Split further only when parts need different strengths or the user wants workers in parallel.
 
 Parallel prompts work on separate files and stand on their own. Otherwise, send the next prompt after the previous report, because it builds on what was really made. Number tasks `T1`, `T2`, and so on, and rounds from `R1`.
 
