@@ -12,6 +12,14 @@ The worker ends with a report in a copy-ready block. Paste it back, and the boss
 
 You carry the messages. To let the agent run the workers for you, use [orchestrator](/docs/skills/orchestrator/).
 
+## How it keeps the boss cheap
+
+- **Scout with evidence.** When the boss cannot name the files, it sends its own cheapest subagent to find them, so you carry nothing. Answers come with `path:line` quotes, and the boss spot-checks the ones it relies on.
+- **Lean briefs.** Each prompt holds the goal and the contracts that other code depends on. The worker designs the inside and writes the code.
+- **Plan first for risky tasks.** For architecture, data, auth or shared interfaces, the worker sends a short plan first. This costs one extra paste, so it is used only when the risk is worth it.
+- **Few trips.** Each prompt is a big chunk, often the whole job, so it fits in about 5 to 10 pastes, fixes included.
+- **Selective review.** The boss runs the checks, reads the diffstat, and reads closely only contracts, risky areas and files outside the task.
+
 ## Install
 
 ```sh
@@ -53,4 +61,4 @@ A worker gets two rounds of fixes before the boss asks for a stronger model.
 - If it cannot see the worker's files, it marks the review as unverified.
 - The prompt is written to leave out secrets, but read it before pasting it into another provider.
 - It tells workers to leave no notes, logs or scratch files in your project.
-- Nothing is committed unless you ask.
+- Each accepted task is committed on its own, with only its files, so your own uncommitted edits stay untouched. Say "don't commit" to turn this off. Nothing is pushed.

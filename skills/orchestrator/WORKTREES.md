@@ -6,6 +6,6 @@ Use a worktree only for tasks that must run at the same time and share files. Ru
 - **Place:** one worktree per task, in the run folder (see `TRACKING.md`), never in or next to the project, with no branch (detached at the last commit). Submodules and installed dependencies are not copied, so prepare what its checks need.
 - **Prompt:** the folder in `Context` and `Rules` is the worktree, not the project.
 - **Review** inside the worktree first. Accept it there before you bring it over.
-- **Bring it over** by applying its diff, new and deleted files included, to the main folder, one task at a time. Do not commit to do this. Run the checks after each one.
+- **Bring it over** by applying its diff, new and deleted files included, to the main folder, one task at a time. Do not commit to do this; the task gets its normal commit in the main folder after you accept it. Run the checks after each one.
 - **Conflicts:** do not resolve them yourself. Give a worker a task with both diffs and the result you want.
 - **Clean up** only worktrees you created, through git so it forgets them too, and only after their changes are in the main folder. Keep one that failed, and tell the user its path.

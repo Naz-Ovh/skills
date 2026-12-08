@@ -10,6 +10,13 @@ Your strong model becomes the boss. It plans the work, starts cheaper workers, k
 
 You don't copy or paste anything. To carry the prompts yourself, use [orchestrator-with-handover](/docs/skills/orchestrator-with-handover/).
 
+## How it keeps the boss cheap
+
+- **Scout with evidence.** When the boss cannot name the files, the cheapest subagent finds them and answers with `path:line` quotes. The boss spot-checks only the claims its decisions rest on.
+- **Lean briefs.** The boss decides the contracts that tasks share, such as names and data shapes, and the worker designs the inside and writes the code.
+- **Plan first for risky tasks.** For architecture, data, auth or shared interfaces, the worker sends a short plan and waits for approval before building.
+- **Selective review.** The boss runs the checks, reads the diffstat, and reads closely only contracts, risky areas and files outside the task.
+
 ## Install
 
 ```sh
@@ -70,4 +77,4 @@ If it cannot write there, it uses your system's temp folder. The next run in the
 - Workers share your folder when their files do not overlap. They get separate git worktrees when they must run together on the same files.
 - Workers get the least access that finishes the task. The boss does not turn off a sandbox unless you say so.
 - Agent CLIs use your own accounts and quota, and send code to their providers.
-- Nothing is committed unless you ask.
+- Each accepted task is committed on its own, with only its files, so your own uncommitted edits stay untouched. Say "don't commit" to turn this off. Nothing is pushed.
