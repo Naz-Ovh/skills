@@ -22,7 +22,7 @@ Starting a CLI sends code to its provider. If the user did not name the tool, na
 1. Save the prompt as `T1-R1.md` and send the output to `T1-R1.log`, both in the run folder (see `TRACKING.md`). Give the prompt through standard input if you can, because a sandboxed worker may not be able to read that folder.
 2. Start it in the background. Wait for it to exit instead of checking again and again.
 3. Read only the report at the end of the log. Read more only if the report is missing or looks wrong.
-4. Save the session id in the status file. Fixes go to the same session.
+4. Keep the session id with the task, and in `status.js` when the board is on. Fixes go to the same session.
 
 ## When it goes wrong
 

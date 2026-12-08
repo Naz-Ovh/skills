@@ -10,6 +10,13 @@ Your strong model becomes the boss. It plans the work, starts cheaper workers, k
 
 You don't copy or paste anything. To carry the prompts yourself, use [orchestrator-with-handover](/docs/skills/orchestrator-with-handover/).
 
+## How it keeps the boss cheap
+
+- **Scout with evidence.** When the boss cannot name the files, the cheapest subagent finds them and answers with `path:line` quotes. The boss spot-checks only the claims its decisions rest on.
+- **Lean briefs.** The boss decides the contracts that tasks share, such as names and data shapes, and the worker designs the inside and writes the code.
+- **Plan first for risky tasks.** For architecture, data, auth or shared interfaces, the worker sends a short plan and waits for approval before building.
+- **Selective review.** The boss runs the checks, reads the diffstat, and reads closely only contracts, risky areas and files outside the task.
+
 ## Install
 
 ```sh
@@ -21,6 +28,8 @@ npx skills add https://skills.naz.ovh --skill orchestrator
 - The work has many steps
 - You want a cheap model to code and a strong one to review
 - You want several agents working at the same time
+
+Give it a quick fix, a comment or a small tweak, and the boss simply does it itself, since briefing a worker would cost more.
 
 ## Example
 
@@ -44,11 +53,11 @@ If none works, it tells you and offers prompts you can paste.
 
 ## Live board
 
-Ask for a UI and the boss opens a small page that shows every worker, what it is doing and for how long. It updates by itself, with no server and nothing to install.
+Ask for a UI, at the start or in the middle of a run, and the boss opens a small page that shows every worker, what it is doing and for how long. It updates by itself, with no server and nothing to install. Without that request, it tracks the run in its own task list and writes no status file.
 
 ## Where its files go
 
-Your project gets only the code changes. The status, prompts, logs, board and any worktrees go in an `orchestrator` folder in your app data:
+Your project gets only the code changes. When a run needs files, such as worker prompts and logs, worktrees, or the board, they go in an `orchestrator` folder in your app data:
 
 | System | Folder |
 | --- | --- |
@@ -66,8 +75,8 @@ If it cannot write there, it uses your system's temp folder. The next run in the
 
 ## Good to know
 
-- The boss does not write code unless you allow small tweaks.
+- Code changes go through workers. Say "you can do small tweaks" to let the boss make small corrections.
 - Workers share your folder when their files do not overlap. They get separate git worktrees when they must run together on the same files.
 - Workers get the least access that finishes the task. The boss does not turn off a sandbox unless you say so.
 - Agent CLIs use your own accounts and quota, and send code to their providers.
-- Nothing is committed unless you ask.
+- Each accepted task is committed on its own, with only its files, so your own uncommitted edits stay untouched. Say "don't commit" to turn this off. Nothing is pushed.
