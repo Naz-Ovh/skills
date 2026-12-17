@@ -76,6 +76,7 @@ If it cannot write there, it uses your system's temp folder. The next run in the
 ## Good to know
 
 - Code changes go through workers. Say "you can do small tweaks" to let the boss make small corrections.
+- If the worker's model choice is confusing, the boss asks which one to use. If you chose a model that has a `-fast` or `-ultrafast` variant, the boss asks for permission before using that variant, since it drains your quota faster.
 - Workers share your folder when their files do not overlap. They get separate git worktrees when they must run together on the same files.
 - Workers get the least access that finishes the task. The boss does not turn off a sandbox unless you say so.
 - Agent CLIs use your own accounts and quota, and send code to their providers.

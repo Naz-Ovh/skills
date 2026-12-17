@@ -22,6 +22,8 @@ Check what this host can really do, then use the first that fits:
 3. **Agent CLIs** on this machine, if you can run terminal commands. Read `CLI.md`.
 4. **Subagents without a model choice.** They run on your own model and save nothing, so tell the user and ask first.
 
+If the worker's model choice is confusing, ask the user which one to use. If the user chose a model that has a `-fast` or `-ultrafast` variant, never pick that variant on your own: ask for permission first, because it drains their quota faster.
+
 If none works, say so and offer to write prompts the user can paste (the `orchestrator-with-handover` skill). Real work still belongs with a worker, so keep it for one, and report only workers that truly ran.
 
 # Plan
